@@ -498,7 +498,9 @@ body.ncmode .wkpick2,body.ncmode #gzbtn,body.ncmode .subnav{display:none!importa
 .cc-bt{align-items:center}.cc-act{display:flex;gap:8px}.cc-ab{width:32px;height:32px;border-radius:50%;border:1px solid var(--cct);background:rgba(0,0,0,.18);color:var(--cct);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;opacity:1}.cc-ab.on{background:var(--cct);color:var(--ccb)}.cc.lt .cc-ab{background:rgba(255,255,255,.4)}
 .fv-tb td{vertical-align:top}.fv-tb td.l{white-space:normal}.fv-g{display:inline-block;color:#fff;font-weight:800;border-radius:6px;padding:2px 7px}.fv-ts{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.fv-t{font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;background:#ECEFF3;color:#3A4656;white-space:nowrap}.fv-t.ml{background:#FBF3DC;color:#8A6D12}.fv-t.up{background:#E1F3EA;color:#14583A}.fv-t.dn{background:#FBE6E2;color:#8A2A1B}
 .fv-how{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#3A4656}.fv-how svg{flex:none;color:#C9A227;margin-top:2px}.fv-empty{text-align:center;padding:24px 18px}.fv-empty .fv-how{text-align:left;margin-top:14px;background:#F5F8FC;border-radius:10px;padding:10px 12px}.fv-big svg{width:44px;height:44px;color:#C9A227}.fv-empty>b{display:block;font:600 18px Oswald,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-top:6px}.fv-empty p{color:#5A6472;font-size:14px;margin:6px auto 0;max-width:420px}
+@media (max-width:700px){#cbpin .nc-atabs{flex-wrap:wrap;justify-content:center;overflow-x:visible;row-gap:0}#cbpin .nc-atabs button{flex:0 0 auto!important;padding:8px 8px 11px!important}}   /* Dec 13 2026: team cards have 7 tabs */
 .learn-sw .seg{display:flex;width:100%}.learn-sw .seg a{flex:1;text-align:center;text-decoration:none;padding:7px 11px;border-radius:4px;font-family:Oswald;font-size:13px;letter-spacing:.05em;color:var(--navy);text-transform:uppercase}.learn-sw .seg a.on{background:var(--navy);color:#fff}
+.tc-plate{position:relative;margin:-10px -10px 0;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#1B2A44,#0B1F3A);border-radius:inherit;color:#F3EBD8;gap:4px}.tc-plate b{font:700 76px/1 Oswald,Impact,sans-serif;letter-spacing:.06em;text-shadow:0 2px 0 rgba(0,0,0,.35)}.tc-plate small{font:600 13px Oswald,Inter,sans-serif;letter-spacing:.32em;color:#C9D6EA}.tc-plate i{display:block;width:62%;height:7px;border-radius:4px;background:var(--tcs)}
 .ml-bar{height:4px;background:#E6ECF3;border-radius:2px;margin-top:5px;max-width:160px}.ml-bar i{display:block;height:100%;background:#C9A227;border-radius:2px}.ml-s{display:block;font-size:11px;color:#6B7684;font-weight:400}.ml-t td{vertical-align:top}.ml-t td.ml-m{white-space:normal;min-width:120px}.ml-t td.ml-m b{white-space:nowrap}
 .rv-ctl{margin-top:8px}.rv-ctl select{max-width:100%}.rv-chips{display:flex;gap:4px;flex-wrap:wrap}.rv-c{display:inline-flex;min-width:26px;height:26px;padding:0 3px;border-radius:6px;align-items:center;justify-content:center;font:600 11px Oswald,Inter,sans-serif;letter-spacing:.04em}
 .rv-c.w{background:#E1F3EA;color:#14583A}.rv-c.l{background:#FBE6E2;color:#8A2A1B}.rv-c.o{background:#ECEFF3;color:#4A5563}
@@ -7518,23 +7520,23 @@ function fcWrap(o){   // Nov 24 2026: collectible-card front (owner's colours, o
   const md = $('#md'); if (!md) return; const K = o.own ? TEAM_KIT[nrm(o.own)] : null;
   const base = K ? K.base : '#0B1F3A', c1 = K ? K.c1 : '#C8102E', trim0 = K ? K.trim : '#C9A227', light = hexLum(base) > .7, trim = light ? c1 : trim0;
   const tx = (K && K.txt) || (light ? '#1E2A3A' : '#fff'), nptx = hexLum(c1) > .6 ? '#1A1A1A' : '#fff', bg = base, ac = K ? K.c1 : '#C9A227';
-  const tier = cardTier(o.grade), foil = !!tier, tk = tier ? tier[1] : 'none', pool = o.pool || [], N = pool.length || 1;
+  const tier = o.tm ? null : cardTier(o.grade), foil = !!tier, tk = o.tm ? o.tier[1] : tier ? tier[1] : 'none', pool = o.pool || [], N = pool.length || 1;
   const pct = Math.max(.1, (o.rank || N) / N * 100), pctT = pct < 1 ? pct.toFixed(1) : Math.round(pct), inTier = tier ? pool.filter(x => cardTier(x.grade) && cardTier(x.grade)[1] === tier[1]) : [];
   const tierRank = tier ? inTier.filter(x => x.grade > o.grade).length + 1 : 0;
-  const barTxt = tier ? `${tier[2].split(' ')[0]} ${tierRank} of ${inTier.length} ${CC_PL[tk]}` : gband(o.grade);
-  const num = String(o.rank || '—').padStart(3, '0'), ic = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5a6.5 6.5 0 0 1 11.6-3.2M16.5 11.5a6.5 6.5 0 0 1-11.6 3.2"/><path d="M15.6 1.8v3.9h-3.9M4.4 18.2v-3.9h3.9"/></svg>';
+  const barTxt = o.tm ? `${o.rec ? o.rec + ' · ' : ''}${o.odds != null ? Math.round(o.odds) + '% playoffs' : '#' + o.rank + ' of ' + N}` : tier ? `${tier[2].split(' ')[0]} ${tierRank} of ${inTier.length} ${CC_PL[tk]}` : gband(o.grade);
+  const num = String(o.rank || '—').padStart(o.tm ? 2 : 3, '0'), ic = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5a6.5 6.5 0 0 1 11.6-3.2M16.5 11.5a6.5 6.5 0 0 1-11.6 3.2"/><path d="M15.6 1.8v3.9h-3.9M4.4 18.2v-3.9h3.9"/></svg>';
   const front = `<div class="fcf cc${light ? ' lt' : ''}${foil ? ' foil ' + tier[1] : ''}" role="button" tabindex="0" aria-label="${esc(o.name)}'s card. Flip it to see the full stats" style="--cc1:${c1};--ccb:${base};--cct:${trim};--cctx:${tx};--ccnp:${nptx};--ccst:${c1}22">
     <div class="cc-in">
-      <div class="cc-top"><b>CORSI NOSTRA</b>${foil ? `<span class="foil-t t-${tier[1]}" title="${tier[3]}">${tier[2]}</span>` : ''}</div>
-      <div class="cc-win"><i class="cc-st" aria-hidden="true"></i>${jerseyHTML(o.name, o.team, Math.round(o.grade), 'P.A.M GRADE', o.own)}<button class="fcbtn" data-fcflip aria-label="Flip to see the full stats">${ic}<span>Stats</span></button></div>
-      <div class="cc-np"><div class="n">${esc(o.name)}</div><div class="p">${o.posName} · ${esc(o.team)} · #${o.rank || '—'} ${o.kind === 'g' ? 'GOALIE' : 'OVERALL'}</div></div>
-      <div class="cc-gr"><div class="cc-gp" style="background:${gcol(o.grade)}"><b>${o.grade.toFixed(1)}</b><small>P.A.M ${state.gradeMode === 'exp' && o.exp ? 'EXPECTED' : 'GRADE'}</small></div>${o.st ? `<span class="pill st-r" style="font-size:10.5px">${esc(o.st)}</span>` : ''}</div>
-      <div class="cc-bar" title="${o.rank ? `#${o.rank} of ${N} ${o.kind === 'g' ? 'goalies' : 'skaters'}` : ''}"><div class="cc-fill" style="width:${Math.max(6, 100 - pct).toFixed(1)}%;background:${CC_BAR[tk]};background-size:200% 100%"><span class="cc-sh"></span></div><div class="cc-btx" style="color:${CC_BTX[tk]}"><b>${barTxt}</b><span>Top ${pctT}%</span></div></div>
+      <div class="cc-top"><b>CORSI NOSTRA</b>${o.tm ? `<span class="foil-t t-${o.tier[1]}">${o.tier[0]}</span>` : foil ? `<span class="foil-t t-${tier[1]}" title="${tier[3]}">${tier[2]}</span>` : ''}</div>
+      <div class="cc-win"><i class="cc-st" aria-hidden="true"></i>${o.tm ? tcPlate(o) : jerseyHTML(o.name, o.team, Math.round(o.grade), 'P.A.M GRADE', o.own)}<button class="fcbtn" data-fcflip aria-label="Flip to see the full stats">${ic}<span>Stats</span></button></div>
+      <div class="cc-np"><div class="n">${esc(o.name)}</div><div class="p">${o.tm ? `${o.posName} · #${o.rank} OF ${N}` : `${o.posName} · ${esc(o.team)} · #${o.rank || '—'} ${o.kind === 'g' ? 'GOALIE' : 'OVERALL'}`}</div></div>
+      <div class="cc-gr"><div class="cc-gp" style="background:${gcol(o.grade)}"><b>${o.grade.toFixed(1)}</b><small>${o.tm ? 'ROSTER GRADE' : 'P.A.M'}${o.tm ? (o.exp ? ' · EXP.' : '') : ` ${state.gradeMode === 'exp' && o.exp ? 'EXPECTED' : 'GRADE'}`}</small></div>${o.st ? `<span class="pill st-r" style="font-size:10.5px">${esc(o.st)}</span>` : ''}</div>
+      <div class="cc-bar" title="${o.rank ? `#${o.rank} of ${N} ${o.kind === 'g' ? 'goalies' : 'skaters'}` : ''}"><div class="cc-fill" style="width:${o.tm ? 100 : Math.max(6, 100 - pct).toFixed(1)}%;background:${CC_BAR[tk]};background-size:200% 100%"><span class="cc-sh"></span></div><div class="cc-btx" style="color:${CC_BTX[tk]}"><b>${barTxt}</b><span>${o.tm ? `#${o.rank} of ${N}` : `Top ${pctT}%`}</span></div></div>
       <div class="cc-bt"><span>No. ${num} / ${N}</span>${ccActs(o)}<span>${SEASON_LBL} SEASON</span></div>
     </div>${foil ? '<i class="foil-g auto" aria-hidden="true"></i><i class="foil-s" aria-hidden="true"></i>' : ''}</div>`;
   md.innerHTML = `<div class="fcs"><div class="fci${CARD_REOPEN ? ' flip' : ''}"><button class="x fcx ccx" aria-label="Close">×</button>${front}<div class="fcb${light ? ' lt' : ''}" style="--fcbg:${bg};--fcac:${ac};--fctx:${tx}"><button class="fcbtn fcbk" data-fcflip aria-label="Flip back to the card">${ic}<span>Card</span></button>${md.innerHTML}</div></div></div>`;
-  try { rptBook(md, o.kind, ac); } catch (e) { console.warn('rptBook', e); }
-  try { cbTabs(md, o); } catch (e) { console.warn('cbTabs', e); }
+  if (!o.tm) { try { rptBook(md, o.kind, ac); } catch (e) { console.warn('rptBook', e); }
+  try { cbTabs(md, o); } catch (e) { console.warn('cbTabs', e); } }
 }
 /* ---------- Dec 2 2026: card back as a scouting report. The existing back sections (.pbox) are grouped into chapters,
    chosen from a rack of hockey sticks (tap to jump; arrows, dots or swipe to turn pages). Nothing is removed: every section is
@@ -7750,18 +7752,18 @@ function cbPin(md, o){
   if (!CB_PIN) return; const ov = $('#ov'); if (!ov) return; let pin = $('#cbpin');
   if (!pin) { pin = document.createElement('div'); pin.id = 'cbpin'; pin.className = 'cbpin'; ov.appendChild(pin);
     pin.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('.cbpin-x')) { closeModal(); return; }
-      const t = e.target.closest('[data-cbt]'); if (!t) return; const real = document.querySelector(`#md .fcb .cb-tabcard [data-cbt="${t.dataset.cbt}"]`); if (real) real.click();
-      const bar = document.querySelector('#md .fcb .cb-tabcard'); if (bar) { const r = bar.getBoundingClientRect(), h = pin.offsetHeight; if (r.bottom < h) ov.scrollTop += r.bottom - h - 6; } cbPinUpd(); });
+      const t = e.target.closest('[data-cbt], [data-ttab]'); if (!t) return; const real = t.dataset.cbt ? document.querySelector(`#md .fcb .cb-tabcard [data-cbt="${t.dataset.cbt}"]`) : document.querySelector(`#md .fcb .tc .nc-tabcard [data-ttab="${t.dataset.ttab}"]`); if (real) real.click();
+      const bar = document.querySelector('#md .fcb .cb-tabcard, #md .fcb .tc .nc-tabcard'); if (bar) { const r = bar.getBoundingClientRect(), h = pin.offsetHeight; if (r.bottom < h) ov.scrollTop += r.bottom - h - 6; } cbPinUpd(); });
     ov.addEventListener('scroll', cbPinUpd, {passive: true}); addEventListener('resize', cbPinUpd);
     document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-fcflip], .fcbk')) setTimeout(cbPinUpd, 60); }, true); }
   const js = md.querySelector('.fcb .mh .js'), g = +o.grade || 0;
   pin.innerHTML = `<div class="cbpin-h"><div class="cbpin-n"><b>${esc(o.name || '')}</b><small>${esc(js ? js.textContent : '')}</small></div><span class="cbpin-g" style="background:${gcol(g)}" title="P.A.M grade">${Math.round(g)}</span><button class="cbpin-x" aria-label="Close">×</button></div><div class="cbpin-t"></div>`;
   cbPinTabs(); cbPinUpd();
 }
-function cbPinTabs(){ const pin = $('#cbpin'), nav = document.querySelector('#md .fcb .cb-tabcard .nc-atabs'); if (pin && nav) pin.querySelector('.cbpin-t').innerHTML = nav.outerHTML.replace('role="tablist"', 'aria-hidden="true"'); }
+function cbPinTabs(){ const pin = $('#cbpin'), nav = document.querySelector('#md .fcb .cb-tabcard .nc-atabs, #md .fcb .tc .nc-tabcard .nc-atabs'); if (pin && nav) pin.querySelector('.cbpin-t').innerHTML = nav.outerHTML.replace('role="tablist"', 'aria-hidden="true"'); }
 function cbPinUpd(){
   const pin = $('#cbpin'), md = $('#md'), ov = $('#ov'); if (!pin || !md || !ov) return;
-  const fci = md.querySelector('.fci'), mh = md.querySelector('.fcb .mh'), bar = md.querySelector('.fcb .cb-tabcard');
+  const fci = md.querySelector('.fci'), mh = md.querySelector('.fcb .mh'), bar = md.querySelector('.fcb .cb-tabcard, .fcb .tc .nc-tabcard');
   if (!ov.classList.contains('open') || !fci || !fci.classList.contains('flip') || !mh || !bar) { pin.classList.remove('on', 'tabs'); return; }
   const r = md.getBoundingClientRect(); pin.style.left = Math.max(0, r.left) + 'px'; pin.style.width = Math.min(r.width, innerWidth) + 'px';
   const hH = pin.querySelector('.cbpin-h').offsetHeight || 58;
@@ -9785,7 +9787,7 @@ V['nc-101'] = () => {
   const tabs = `<div class="card nc-tabcard"><nav class="nc-atabs" role="tablist">${S101_CH.map(([c, l]) => `<button role="tab" aria-selected="${c === k}" class="${c === k ? 'on' : ''}" data-s101="${c}"><span>${l}</span>${c === k ? stick : ''}</button>`).join('')}</nav></div>`;
   return learnSw('nc-101') + ncHead('Stat Center · Stats 101', 'Advanced Stats 101', 'A plain-language guide to every advanced stat on the Stat Center: what it measures, how it is counted, and how to read it. Charts use real NHL shot data.') + tabs + `<div class="s1">${s101Chapter(k, S)}</div>`;
 };
-V['nc-101'].after = () => { document.querySelectorAll('.s1 [data-nct]').forEach(r => r.onclick = () => { NC.team = r.dataset.nct; NC.ttab = 'overview'; location.hash = '#nc-teams'; }); document.querySelectorAll('[data-s101]').forEach(b => b.onclick = () => { NC.s101 = b.dataset.s101; renderKeep(); if (b.classList.contains('s1-next')) window.scrollTo({top: 0, behavior: 'smooth'}); }); };
+V['nc-101'].after = () => { document.querySelectorAll('.s1 [data-nct]').forEach(r => r.onclick = () => { NC.team = r.dataset.nct; location.hash = '#nc-teams'; }); document.querySelectorAll('[data-s101]').forEach(b => b.onclick = () => { NC.s101 = b.dataset.s101; renderKeep(); if (b.classList.contains('s1-next')) window.scrollTo({top: 0, behavior: 'smooth'}); }); };
 /* ---------- Dec 12 2026: Players · Milestones (user: "the ones reached and the ones forecasted soon to be, only significant milestones,
    current season and career, skaters and goalies"). Data: tools/milestones.py -> DATA.miles (weekly). Career = regular season from 2008-09. ---------- */
 NC.mlv = NC.mlv || 'c';
@@ -10662,16 +10664,18 @@ const FAV_KEY = 'nmkp_favs', SHARE_BASE = 'https://corsi-nostra.github.io/INDEX/
 let FAV_C = null;
 function favAll(){ if (FAV_C) return FAV_C; try { FAV_C = JSON.parse(localStorage.getItem(FAV_KEY) || '{}'); } catch (e) { FAV_C = {}; } FAV_C.p = Array.isArray(FAV_C.p) ? FAV_C.p : []; return FAV_C; }
 function favSave(){ try { localStorage.setItem(FAV_KEY, JSON.stringify(favAll())); } catch (e) {} }
-const favHas = (k, id) => favAll().p.some(x => x.k === k && +x.id === +id);
-function favToggle(k, id, g){ const F = favAll(), i = F.p.findIndex(x => x.k === k && +x.id === +id);
-  if (i >= 0) F.p.splice(i, 1); else F.p.push({k, id: +id, g0: g != null ? Math.round(g * 10) / 10 : null, t: Date.now()}); favSave(); return i < 0; }
+const favHas = (k, id) => favAll().p.some(x => x.k === k && String(x.id) === String(id));
+function favToggle(k, id, g){ const F = favAll(), i = F.p.findIndex(x => x.k === k && String(x.id) === String(id));
+  if (i >= 0) F.p.splice(i, 1); else F.p.push({k, id: k === 't' ? String(id) : +id, g0: g != null ? Math.round(g * 10) / 10 : null, t: Date.now()}); favSave(); return i < 0; }
 const FAV_STAR = on => `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>`;
 const FAV_LINK = `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>`;
-function ccActs(o){ if (!o.nc || !o.ncId || o.past) return ''; const k = o.kind === 'g' ? 'g' : 'p', on = favHas(k, o.ncId);
+function ccActs(o){ if (!o.nc || !o.ncId || o.past) return '';
+  if (o.tm) { const on = favHas('t', o.ncId); return `<span class="cc-act"><button class="cc-ab${on ? ' on' : ''}" data-ccfav="t-${o.ncId}" data-g="${o.grade}" aria-pressed="${on}" aria-label="${on ? 'Remove from favorites' : 'Add to favorites'}">${FAV_STAR(on)}</button><button class="cc-ab" data-ccshare="t-${o.ncId}" data-n="${esc(o.name)}" aria-label="Share a link to this team card">${FAV_LINK}</button></span>`; }   // Dec 13 2026: teams can be favorited too
+  const k = o.kind === 'g' ? 'g' : 'p', on = favHas(k, o.ncId);
   return `<span class="cc-act"><button class="cc-ab${on ? ' on' : ''}" data-ccfav="${k}-${o.ncId}" data-g="${o.grade}" aria-pressed="${on}" aria-label="${on ? 'Remove from favorites' : 'Add to favorites'}">${FAV_STAR(on)}</button><button class="cc-ab" data-ccshare="${k}-${o.ncId}" data-n="${esc(o.name)}" aria-label="Share a link to this card">${FAV_LINK}</button></span>`; }
 document.addEventListener('click', e => { const t = e.target; if (!t.closest) return;
   const f = t.closest('[data-ccfav]'), s = t.closest('[data-ccshare]'); if (!f && !s) return; e.stopPropagation(); e.preventDefault();
-  if (f) { const [k, id] = f.dataset.ccfav.split('-'), on = favToggle(k, id, +f.dataset.g); f.classList.toggle('on', on); f.setAttribute('aria-pressed', on); f.setAttribute('aria-label', on ? 'Remove from favorites' : 'Add to favorites'); f.innerHTML = FAV_STAR(on); toast(on ? '⭐ Added to Favorites' : 'Removed from Favorites'); return; }
+  if (f) { const [k, id] = [f.dataset.ccfav.slice(0, 1), f.dataset.ccfav.slice(2)], on = favToggle(k, id, +f.dataset.g); f.classList.toggle('on', on); f.setAttribute('aria-pressed', on); f.setAttribute('aria-label', on ? 'Remove from favorites' : 'Add to favorites'); f.innerHTML = FAV_STAR(on); toast(on ? '⭐ Added to Favorites' : 'Removed from Favorites'); return; }
   const url = SHARE_BASE + '#' + s.dataset.ccshare, title = `${s.dataset.n} · Corsi Nostra`;
   if (navigator.share) navigator.share({title, text: `${s.dataset.n} on Corsi Nostra`, url}).catch(() => {});
   else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast('🔗 Link copied'), () => prompt('Copy this link', url));
@@ -10695,18 +10699,60 @@ function favRows(D, kind){ const g = kind === 'g', L = favAll().p.filter(x => x.
     const stat = g ? `${o.gp} GP${ln.W != null ? ` · ${ln.W} W` : ''}${ln['SV%'] != null ? ` · ${(+ln['SV%']).toFixed(3).replace(/^0/, '')}` : ''}` : `${o.gp} GP · ${ln.G != null ? ln.G : '–'} G · ${ln.A != null ? ln.A : '–'} A · ${ln.P != null ? ln.P : '–'} PTS`;
     return `<tr class="click" ${g ? 'data-ncpg' : 'data-ncp'}="${o.id}"><td class="l nm fg-nm2"><b>${esc(o.n)}</b><small>${o.t}${g ? ' · G' : ' · ' + o.p} · ${stat}</small>${tags(o) ? `<div class="fv-ts">${tags(o)}</div>` : ''}</td>
       <td><b class="fv-g" style="background:${gHue(gr)}">${gr.toFixed(1)}</b>${d != null && Math.abs(d) >= .05 ? `<small class="ml-s ${d > 0 ? 'pos' : 'neg'}">${d > 0 ? '+' : ''}${d.toFixed(1)} since starred</small>` : '<small class="ml-s">#' + ncR(o) + '</small>'}</td></tr>`; }).join(''); }
+function favTeams(D){ const L = favAll().p.filter(x => x.k === 't' && D.teams[x.id]), ex = ncEx(), S = DATA.standings || {};
+  return L.map(f => { const T = D.teams[f.id], ro = ex ? T.ro.e : T.ro.s, st = S.teams && S.teams[f.id], od = S.odds && S.odds[f.id], d = f.g0 != null && !ex ? ro.g - f.g0 : null;
+    return {f, ro, html: `<tr class="click" data-favt="${f.id}"><td class="l nm fg-nm2"><b>${esc(ncStName(f.id))}</b><small>${f.id}${st ? ` · ${st.w}-${st.l}-${st.otl} · ${st.pts} PTS` : ''}${od ? ` · ${Math.round(od.po)}% playoffs` : ''}</small></td>
+      <td><b class="fv-g" style="background:${gHue(ro.g)}">${ro.g.toFixed(1)}</b>${d != null && Math.abs(d) >= .05 ? `<small class="ml-s ${d > 0 ? 'pos' : 'neg'}">${d > 0 ? '+' : ''}${d.toFixed(1)} since starred</small>` : ''}</td></tr>`}; }).sort((a, b) => b.ro.g - a.ro.g).map(x => x.html).join(''); }
 V['nc-fav'] = () => { const D = NCD(); if (!D) return ncHead('Stat Center', 'Favorites', 'Loading…');
-  const sk = favRows(D, 'p'), gl = favRows(D, 'g'), n = favAll().p.length;
-  const how = `<div class="fv-how">${FAV_STAR(false)}<span>To add a player, open his card and tap the <b>star</b> in its bottom strip, between the card number and the season. Tap it again to remove him.</span></div>`;
+  const sk = favRows(D, 'p'), gl = favRows(D, 'g'), tm = favTeams(D), n = favAll().p.length;
+  const how = `<div class="fv-how">${FAV_STAR(false)}<span>To add a player or a team, open the card and tap the <b>star</b> in its bottom strip, between the card number and the season. Tap it again to remove it.</span></div>`;
   const tbl = (rows, lab) => `<div class="card">${ncH2(lab)}<div class="tw"><table class="t fv-tb"><thead><tr><th class="l">PLAYER</th><th>${NC.mode === 'exp' ? 'EXPECTED' : 'GRADE'}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
-  return ncHead('Stat Center · Favorites', 'Favorites', 'Your players in one place: grades, stats, milestones coming up and breakout signals. Saved on this device only, no account needed.')
+  return ncHead('Stat Center · Favorites', 'Favorites', 'Your players and teams in one place: grades, stats, milestones coming up and breakout signals. Saved on this device only, no account needed.')
     + `<div class="card nc-ctlcard">${ncModeSel()}</div>`
-    + (n ? (sk ? tbl(sk, `⛸️ Skaters · ${favAll().p.filter(x => x.k === 'p').length}`) : '') + (gl ? tbl(gl, `🥅 Goalies · ${favAll().p.filter(x => x.k === 'g').length}`) : '') + `<div class="card">${how}</div>`
-       : `<div class="card fv-empty"><div class="fv-big">${FAV_STAR(false)}</div><b>Start your list</b><p>Star the players you want to follow and they’ll show up here with their grades, stats and what’s coming next.</p>${how}<a class="s1-next" href="#nc-pl" style="display:inline-block;margin:12px 0 0;text-decoration:none">Browse players →</a></div>`);
+    + (n ? (tm ? `<div class="card">${ncH2(`🏒 Teams · ${favAll().p.filter(x => x.k === 't').length}`)}<div class="tw"><table class="t fv-tb"><thead><tr><th class="l">TEAM</th><th>ROSTER GRADE</th></tr></thead><tbody>${tm}</tbody></table></div></div>` : '') + (sk ? tbl(sk, `⛸️ Skaters · ${favAll().p.filter(x => x.k === 'p').length}`) : '') + (gl ? tbl(gl, `🥅 Goalies · ${favAll().p.filter(x => x.k === 'g').length}`) : '') + `<div class="card">${how}</div>`
+       : `<div class="card fv-empty"><div class="fv-big">${FAV_STAR(false)}</div><b>Start your list</b><p>Star the players and teams you want to follow and they’ll show up here with their grades, stats and what’s coming next.</p>${how}<a class="s1-next" href="#nc-pl" style="display:inline-block;margin:12px 0 0;text-decoration:none">Browse players →</a></div>`);
 };
-V['nc-fav'].after = () => { ncWireMode(); document.querySelectorAll('[data-ncp]').forEach(r => r.onclick = () => ncCard(+r.dataset.ncp)); document.querySelectorAll('[data-ncpg]').forEach(r => r.onclick = () => ncGCard(+r.dataset.ncpg)); };
+V['nc-fav'].after = () => { ncWireMode(); document.querySelectorAll('[data-favt]').forEach(r => r.onclick = () => tcOpen(r.dataset.favt)); document.querySelectorAll('[data-ncp]').forEach(r => r.onclick = () => ncCard(+r.dataset.ncp)); document.querySelectorAll('[data-ncpg]').forEach(r => r.onclick = () => ncGCard(+r.dataset.ncpg)); };
 // Learn = Stats 101 + P.A.M Method
 const learnSw = r => `<div class="card nc-ctlcard learn-sw"><div class="seg">${[['nc-101', '📘 Stats 101'], ['nc-pam', '🧮 P.A.M Method']].map(([k, l]) => `<a class="${k === r ? 'on' : ''}" href="#${k}">${l}</a>`).join('')}</div></div>`;
+/* ---------- Dec 13 2026: TEAM CARDS (user: "team cards like the players"; the back holds everything from the team page; the Teams
+   page team picker opens the card). Front: the collectible frame with a team plate (code, city, a stripe; no logos), roster grade,
+   record, playoff odds, tier by roster-grade rank. Back: the team page's own tabs (V['nc-teams'] rendered with NC_TC), tabs pinned. ---------- */
+let NC_TC = false, TC_CUR = null;
+const TC_TIER = r => r <= 8 ? ['Contender', 'gold'] : r <= 20 ? ['Bubble', 'chrome'] : ['Rebuilding', 'bronze'];
+const TC_COL = {ANA: '#F47A38', BOS: '#FFB81C', BUF: '#FFB81C', CGY: '#D2001C', CAR: '#CE1126', CHI: '#CF0A2C', COL: '#9C2B4E', CBJ: '#CE1126', DAL: '#2E9E5B', DET: '#CE1126', EDM: '#FF4C00', FLA: '#C8102E',
+  LAK: '#A2AAAD', MIN: '#3E8E5A', MTL: '#AF1E2D', NSH: '#FFB81C', NJD: '#CE1126', NYI: '#F47D30', NYR: '#2F6BD6', OTT: '#C52032', PHI: '#F74902', PIT: '#FCB514', SJS: '#00A3AD', SEA: '#99D9D9',
+  STL: '#FCB514', TBL: '#C9D6EA', TOR: '#C9D6EA', UTA: '#71AFE5', VAN: '#2E9E5B', VGK: '#B4975A', WSH: '#C8102E', WPG: '#8E9AA8', ARI: '#B4975A', ATL: '#5C88DA'};   // a stripe of team colour only (no logos)
+function tcPlate(o){ return `<div class="tc-plate" style="--tcs:${TC_COL[o.code] || '#C9A227'}"><i></i><b>${esc(o.code)}</b><small>${esc(o.city)}</small><i></i></div>`; }
+function tcOpen(t, keepTab){
+  const D = ncSeasonData(); if (!D || !D.teams[t]) return; TC_CUR = t; if (!keepTab) NC.ttab = NC.ttab || 'overview';
+  const ex = D.past ? false : ncEx(), T = D.teams[t], ro = ex ? T.ro.e : T.ro.s, TT = Object.keys(D.teams);
+  const rank = TT.map(c => (ex ? D.teams[c].ro.e : D.teams[c].ro.s).g).filter(g => g > ro.g).length + 1;
+  const name = ncStName(t), parts = name.split(' '), city = name.replace(/ (Canadiens|Maple Leafs|Bruins|Sabres|Red Wings|Panthers|Senators|Lightning|Hurricanes|Blue Jackets|Devils|Islanders|Rangers|Flyers|Penguins|Capitals|Blackhawks|Avalanche|Stars|Wild|Predators|Blues|Jets|Mammoth|Hockey Club|Utah Mammoth|Ducks|Flames|Oilers|Kings|Sharks|Kraken|Canucks|Golden Knights|Coyotes)$/, '') || parts[0];
+  const S = DATA.standings, st = S && S.teams && !D.past ? S.teams[t] : null, od = S && S.odds && !D.past ? S.odds[t] : null, dv = ncStDiv(t);
+  // back: the team page body
+  const keep = NC.team; NC.team = t; NC_TC = true; let back = '';
+  try { back = V['nc-teams'](); } catch (e) { console.warn('team card', e); back = '<div class="card muted">Could not build this team’s report.</div>'; } finally { NC.team = keep; NC_TC = false; }
+  const sub = `${dv ? (NC_DIVN[dv] || dv).toUpperCase() + ' · ' : ''}${D.past ? ncSeasonLbl(NC.season) + ' · ' : ''}ROSTER GRADE`;
+  const md = $('#md'); md.innerHTML = cardHead(name, t, Math.round(ro.g), sub, '', '', null) + `<div class="mb ice tc">${back}${mpCredit()}</div>`;
+  const tier = TC_TIER(rank);
+  fcWrap({tm: 1, kind: 't', code: t, city: city.toUpperCase(), name, team: t, grade: ro.g, rank, pool: TT.map(() => ({})), posName: dv ? (NC_DIVN[dv] || dv).toUpperCase() : 'NHL', exp: ex, past: !!D.past, nc: 1, ncId: t,
+    tier, rec: st ? `${st.w}-${st.l}-${st.otl}` : '', odds: od ? od.po : null, own: null, st: null});
+  $('#ov').classList.add('open'); const x = $('#mx'); if (x) x.onclick = closeModal;
+  tcWire(); try { cbPin(md, {name, grade: ro.g}); } catch (e) {}   // pinned name + tabs while scrolling the back, like player cards
+}
+function tcRender(){ if (!TC_CUR) return; const ov = $('#ov'), y = ov ? ov.scrollTop : 0; const was = CARD_REOPEN; CARD_REOPEN = true; try { tcOpen(TC_CUR, true); } finally { CARD_REOPEN = was; } if (ov) ov.scrollTop = y; }
+function tcWire(){
+  const md = $('#md'); if (!md) return;
+  md.querySelectorAll('.nc-atabs [data-ttab]').forEach(b => b.onclick = e => { e.stopPropagation(); NC.ttab = b.dataset.ttab; tcRender(); const tb = $('#md .tc .nc-tabcard'); if (tb) tb.scrollIntoView({block: 'start'}); });
+  try { iceWire(); } catch (e) {} try { rvWire(); } catch (e) {}
+  md.querySelectorAll('[data-ncschv]').forEach(b => b.onclick = () => { NC.schv = b.dataset.ncschv; tcRender(); });
+  md.querySelectorAll('#ncphead th[data-psort]').forEach(th => th.onclick = () => { NC.psort = th.dataset.psort; tcRender(); });
+  const SD = NC.season ? ncSeasonData() : null;
+  md.querySelectorAll('tr[data-nc], .skm-p[data-nc]').forEach(tr => tr.onclick = () => ncCard(+tr.dataset.nc, SD));
+  md.querySelectorAll('tr[data-ncg]').forEach(tr => tr.onclick = () => ncGCard(+tr.dataset.ncg, SD));
+  md.querySelectorAll('[data-nct]').forEach(b => b.onclick = () => tcOpen(b.dataset.nct));
+}
 /* ---------- Dec 5 2026: Standings (Teams · ALL, 5th tab). Built from MoneyPuck files only (tools/standings.py -> DATA.standings):
    results from the shot file (homeTeamWon settles shootouts), goals = larger of shot file / game logs. ---------- */
 NC.stv = NC.stv || 'wc';
@@ -11151,6 +11197,7 @@ function ncTeamCtl(n = 'sg'){
 V['nc-teams'] = () => {
   const NEED = ncNeed('team'), D = ncSeasonData(); if (!D) return ncHead('Stat Center', 'Teams', '') + `<div class="card">No NHL data in this build.</div>`;
   if (NC.team && !D.teams[NC.team]) { const alt = {UTA: 'ARI', ARI: 'UTA'}[NC.team]; NC.team = alt && D.teams[alt] ? alt : ''; }
+  if (NC.team && !NC_TC) { const t0 = NC.team; NC.team = ''; setTimeout(() => tcOpen(t0), 60); }   // Dec 13 2026: a team opens as a card over Teams · ALL
   const TT = Object.keys(D.teams).sort();
   const ex = D.past ? false : ncEx();
   const rows = TT.map(c => ({c, g: (ex ? D.teams[c].ro.e : D.teams[c].ro.s).g, ...D.teams[c].f})).sort((a, b) => NC.tsort === 'c' ? a.c.localeCompare(b.c) : ['xga60', 'pkx60', 'hda60'].includes(NC.tsort) ? a[NC.tsort] - b[NC.tsort] : b[NC.tsort] - a[NC.tsort]);
@@ -11191,6 +11238,7 @@ V['nc-teams'] = () => {
     play: P.rink + NUMG('By the numbers · 5-on-5', ['xgp', 'cfp', 'ffp', 'xgf60', 'xga60', 'hdf60', 'hda60', 'fo']) + NUMG('By the numbers · special teams and discipline', ['ppx60', 'pkx60', 'pendiff']) + ncScoreFx(D, t),
     results: NUMG('By the numbers · shooting and goaltending', ['gfp', 'sh', 'sv', 'pdo', 'fin', 'gsax']) + ncTeamGoals(D, t) + ncTeamLuck(D, t),
     rosters: P.roster + skMapHTML(sk.map(o => ({pid: o.id, n: o.n, p: o.p, attr: `data-nc="${o.id}"`})), {season: D.past ? NC.season : null, who: 'nhl'}) + ncTeamDepth(D, t, ex), ice: D.past ? '<div class="card muted">Ice time together is for the current season.</div>' : iceTime(t), schedule: ncTeamSched(t) + ncTravel(t), record: ncRecord(t)};
+  if (NC_TC) return `<div class="card nc-tabcard">${ncAllTabs(ttab, 'roster')}</div>` + (TG[ttab] || TG.overview);   // Dec 13 2026: the back of the team card
   return head + tsel + `<div class="card nc-tabcard">${ncAllTabs(ttab, 'roster')}</div>` + (TG[ttab] || TG.overview);
 };
 const ORD_ = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : {1: 'st', 2: 'nd', 3: 'rd'}[n % 10] || 'th');
@@ -11198,7 +11246,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 V['nc-teams'].after = () => { if (!NCD()) return; ncWireMode();
   const ss = document.getElementById('ncseason'); if (ss) ss.onchange = () => { NC.season = ss.value; NC.seasonHold = ''; renderKeep(); };
   document.querySelectorAll('[data-pamteam]').forEach(l => l.onclick = () => { NC.pam = 'teams'; NC.pamTeam = l.dataset.pamteam; });
-  document.querySelectorAll('[data-nct]').forEach(b => b.onclick = () => { NC.team = b.dataset.nct; renderRaw(); window.scrollTo({top: 0, behavior: 'smooth'}); });
+  document.querySelectorAll('[data-nct]').forEach(b => b.onclick = () => { if (b.dataset.nct) tcOpen(b.dataset.nct); else { NC.team = ''; renderRaw(); } });   // Dec 13 2026: team -> team card
   document.querySelectorAll('#ncphead th[data-psort]').forEach(th => th.onclick = () => { NC.psort = th.dataset.psort; renderKeep(); });
   document.querySelectorAll('.nc-atabs [data-ttab]').forEach(b => b.onclick = () => { NC.ttab = b.dataset.ttab; renderKeep(); }); iceWire(); rvWire();
   document.querySelectorAll('.nc-atabs [data-atab]').forEach(b => b.onclick = () => { NC.atab = b.dataset.atab; renderKeep(); });
@@ -11569,7 +11617,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 
 /* ================= router & delegation ================= */
 function go(r){ if (location.hash.slice(1)===r) { render(); return; } try { history.pushState(null, '', '#' + r); window.dispatchEvent(new HashChangeEvent('hashchange')); } catch (e) { location.hash = r; } }
-function current(){ let h = location.hash.slice(1); { const m = /^([pg])-(\d+)$/.exec(h); if (m) { NC_OPEN = {k: m[1], id: +m[2]}; history.replaceState(null, '', '#nc-pl'); h = 'nc-pl'; setTimeout(ncOpenPending, 300); } } if (HN_PUB && !pubRoute(h)) { location.replace('league.html#' + h); return 'welcome'; } if (h === 'rivalry') { state.mxModel = 'riv'; history.replaceState(null, '', '#matchups'); h = 'matchups'; } if (!MYTEAM && !((h.startsWith('fg-') || h.startsWith('nc-') || h === 'nhl-center') && V[h])) return 'welcome'; return !h ? 'welcome' : V[h] && !isHidden(h) && pageOK(h) ? h : 'standings'; }
+function current(){ let h = location.hash.slice(1); { const m = /^([pg])-(\d+)$/.exec(h); if (m) { NC_OPEN = {k: m[1], id: +m[2]}; history.replaceState(null, '', '#nc-pl'); h = 'nc-pl'; setTimeout(ncOpenPending, 300); } const mt = /^t-([A-Z]{3})$/.exec(h); if (mt) { NC.team = mt[1]; history.replaceState(null, '', '#nc-teams'); h = 'nc-teams'; } } if (HN_PUB && !pubRoute(h)) { location.replace('league.html#' + h); return 'welcome'; } if (h === 'rivalry') { state.mxModel = 'riv'; history.replaceState(null, '', '#matchups'); h = 'matchups'; } if (!MYTEAM && !((h.startsWith('fg-') || h.startsWith('nc-') || h === 'nhl-center') && V[h])) return 'welcome'; return !h ? 'welcome' : V[h] && !isHidden(h) && pageOK(h) ? h : 'standings'; }
 function goBoard(){   // Send to board: jump straight to the board (trade board, or the player boxes), right under the header
   RK_T++; const se = document.scrollingElement || document.documentElement;
   const go = () => { const el = document.querySelector('#app .tr-board') || document.querySelector('#app .grid.g2'); if (!el) return;
@@ -11578,7 +11626,8 @@ function goBoard(){   // Send to board: jump straight to the board (trade board,
   go(); requestAnimationFrame(go); setTimeout(go, 80); setTimeout(go, 250); setTimeout(go, 600);   // instant, then re-checked: iPhone Safari can undo a scroll made during a redraw
 }
 let RK_T = 0;   // renderKeep's pending re-applies; goBoard() cancels them
-function renderKeep(){   // re-render without jumping to the top of the page (Nov 25 2026: sturdier for iPhone Safari and the installed app)
+function renderKeep(){ if (TC_CUR && $('#ov') && $('#ov').classList.contains('open') && $('#md .tc')) { tcRender(); return; }   // Dec 13 2026: controls inside a team card
+    // re-render without jumping to the top of the page (Nov 25 2026: sturdier for iPhone Safari and the installed app)
   const tok = ++RK_T;
   const se = document.scrollingElement || document.documentElement, y = window.scrollY || se.scrollTop || 0, h = app.offsetHeight;
   // anchor: the first block on screen that we can find again after the redraw (its index among #app's direct blocks), and its offset
