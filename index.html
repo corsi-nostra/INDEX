@@ -495,6 +495,10 @@ body.ncmode .wkpick2,body.ncmode #gzbtn,body.ncmode .subnav{display:none!importa
 .nat-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.nat-tile{position:relative;overflow:hidden;text-align:left;background:#F5F8FC;border:1px solid #E1E8F1;border-radius:12px;padding:9px 10px 12px;cursor:pointer;font:inherit}.nat-tile.on{border-color:#C9A227;box-shadow:0 0 0 2px #F3DE9A}.nat-f{font-size:24px;display:block;line-height:1}.nat-tile b{display:block;font:700 18px Oswald,Inter,sans-serif;color:var(--navy);margin-top:4px}.nat-tile small{display:block;font-size:11.5px;color:#5A6472;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nat-tile i{position:absolute;left:0;bottom:0;height:4px;background:#C9A227}
 @media (max-width:700px){.nat-tiles{grid-template-columns:repeat(3,1fr)}}
 .bo-w{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px}.bo-c{font-size:11px;font-weight:600;border-radius:999px;padding:2px 7px;background:#ECEFF3;color:#3A4656;white-space:nowrap}.bo-c.pos{background:#E1F3EA;color:#14583A}.bo-c.neg{background:#FBE6E2;color:#8A2A1B}.bo-t td.l{white-space:normal}.bo-t td{vertical-align:top}
+.cc-bt{align-items:center}.cc-act{display:flex;gap:8px}.cc-ab{width:32px;height:32px;border-radius:50%;border:1px solid var(--cct);background:rgba(0,0,0,.18);color:var(--cct);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;opacity:1}.cc-ab.on{background:var(--cct);color:var(--ccb)}.cc.lt .cc-ab{background:rgba(255,255,255,.4)}
+.fv-tb td{vertical-align:top}.fv-tb td.l{white-space:normal}.fv-g{display:inline-block;color:#fff;font-weight:800;border-radius:6px;padding:2px 7px}.fv-ts{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.fv-t{font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;background:#ECEFF3;color:#3A4656;white-space:nowrap}.fv-t.ml{background:#FBF3DC;color:#8A6D12}.fv-t.up{background:#E1F3EA;color:#14583A}.fv-t.dn{background:#FBE6E2;color:#8A2A1B}
+.fv-how{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#3A4656}.fv-how svg{flex:none;color:#C9A227;margin-top:2px}.fv-empty{text-align:center;padding:24px 18px}.fv-empty .fv-how{text-align:left;margin-top:14px;background:#F5F8FC;border-radius:10px;padding:10px 12px}.fv-big svg{width:44px;height:44px;color:#C9A227}.fv-empty>b{display:block;font:600 18px Oswald,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-top:6px}.fv-empty p{color:#5A6472;font-size:14px;margin:6px auto 0;max-width:420px}
+.learn-sw .seg{display:flex;width:100%}.learn-sw .seg a{flex:1;text-align:center;text-decoration:none;padding:7px 11px;border-radius:4px;font-family:Oswald;font-size:13px;letter-spacing:.05em;color:var(--navy);text-transform:uppercase}.learn-sw .seg a.on{background:var(--navy);color:#fff}
 .ml-bar{height:4px;background:#E6ECF3;border-radius:2px;margin-top:5px;max-width:160px}.ml-bar i{display:block;height:100%;background:#C9A227;border-radius:2px}.ml-s{display:block;font-size:11px;color:#6B7684;font-weight:400}.ml-t td{vertical-align:top}.ml-t td.ml-m{white-space:normal;min-width:120px}.ml-t td.ml-m b{white-space:nowrap}
 .rv-ctl{margin-top:8px}.rv-ctl select{max-width:100%}.rv-chips{display:flex;gap:4px;flex-wrap:wrap}.rv-c{display:inline-flex;min-width:26px;height:26px;padding:0 3px;border-radius:6px;align-items:center;justify-content:center;font:600 11px Oswald,Inter,sans-serif;letter-spacing:.04em}
 .rv-c.w{background:#E1F3EA;color:#14583A}.rv-c.l{background:#FBE6E2;color:#8A2A1B}.rv-c.o{background:#ECEFF3;color:#4A5563}
@@ -7526,7 +7530,7 @@ function fcWrap(o){   // Nov 24 2026: collectible-card front (owner's colours, o
       <div class="cc-np"><div class="n">${esc(o.name)}</div><div class="p">${o.posName} · ${esc(o.team)} · #${o.rank || '—'} ${o.kind === 'g' ? 'GOALIE' : 'OVERALL'}</div></div>
       <div class="cc-gr"><div class="cc-gp" style="background:${gcol(o.grade)}"><b>${o.grade.toFixed(1)}</b><small>P.A.M ${state.gradeMode === 'exp' && o.exp ? 'EXPECTED' : 'GRADE'}</small></div>${o.st ? `<span class="pill st-r" style="font-size:10.5px">${esc(o.st)}</span>` : ''}</div>
       <div class="cc-bar" title="${o.rank ? `#${o.rank} of ${N} ${o.kind === 'g' ? 'goalies' : 'skaters'}` : ''}"><div class="cc-fill" style="width:${Math.max(6, 100 - pct).toFixed(1)}%;background:${CC_BAR[tk]};background-size:200% 100%"><span class="cc-sh"></span></div><div class="cc-btx" style="color:${CC_BTX[tk]}"><b>${barTxt}</b><span>Top ${pctT}%</span></div></div>
-      <div class="cc-bt"><span>No. ${num} / ${N}</span><span>${SEASON_LBL} SEASON</span></div>
+      <div class="cc-bt"><span>No. ${num} / ${N}</span>${ccActs(o)}<span>${SEASON_LBL} SEASON</span></div>
     </div>${foil ? '<i class="foil-g auto" aria-hidden="true"></i><i class="foil-s" aria-hidden="true"></i>' : ''}</div>`;
   md.innerHTML = `<div class="fcs"><div class="fci${CARD_REOPEN ? ' flip' : ''}"><button class="x fcx ccx" aria-label="Close">×</button>${front}<div class="fcb${light ? ' lt' : ''}" style="--fcbg:${bg};--fcac:${ac};--fctx:${tx}"><button class="fcbtn fcbk" data-fcflip aria-label="Flip back to the card">${ic}<span>Card</span></button>${md.innerHTML}</div></div></div>`;
   try { rptBook(md, o.kind, ac); } catch (e) { console.warn('rptBook', e); }
@@ -7776,6 +7780,7 @@ function fcFlip(){
     setTimeout(() => { delete c.dataset.busy; c.style.transition = ''; c.style.transform = ''; }, 360); }, 200);
 }
 document.addEventListener('click', e => { const t = e.target; if (!t.closest || !t.closest('#md .fci')) return;
+  if (t.closest('.cc-act')) return;   // Dec 13 2026: favorite / share buttons
   if (t.closest('.fcx')) { e.stopPropagation(); closeModal(); return; }
   if (t.closest('[data-fcflip]') || t.closest('.fcf')) { e.stopPropagation(); fcFlip(); } }, true);
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('#md .fcf') && !e.target.closest('.fcx')) { e.preventDefault(); fcFlip(); } });
@@ -9303,14 +9308,14 @@ const ncG = o => ncEx() ? o.eg : o.g, ncR = o => ncEx() ? o.er : o.r;
    moved to the P.A.M Method page. The old nc-sk / nc-gl routes still work (they open Players on that side). */
 const NC_ROUTES = [['nc-pl', 'Players', '<circle cx="12" cy="7" r="3.2"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/>'],
   ['nc-teams', 'Teams', '<path d="M12 3l7 3v6c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6z"/>'],
-  ['nc-101', 'Stats 101', '<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>'],   // Dec 12 2026
-  ['nc-pam', 'P.A.M Method', '<path d="M5 4h11l3 3v13H5z"/><path d="M9 9h6M9 13h6M9 17h4"/>']];
+  ['nc-fav', 'Favorites', '<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>'],   // Dec 13 2026
+  ['nc-101', 'Learn', '<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>']];   // Dec 13 2026: Stats 101 + P.A.M Method (switch at the top)
 let NC_DEP = null;   // deployment tags from the league side (same MoneyPuck data): name|F/D -> dep
 function ncDep(o){ if (!NC_DEP) { NC_DEP = {}; (players || []).forEach(p => { NC_DEP[jsNorm(p.name) + '|' + (p.pos0 === 'D' ? 'D' : 'F')] = p; }); } return NC_DEP[jsNorm(o.n) + '|' + o.p] || null; }
 function ncTabs(r){
   const tb = $('#tabs'); if (!tb) return; if (FG_TABS0 === null) FG_TABS0 = tb.innerHTML;
   tb.innerHTML = `<a href="#welcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a>` +
-    NC_ROUTES.map(([k, l, ic]) => `<a href="#${k}" class="${k === r || (k === 'nc-pl' && ['nhl-center', 'nc-sk', 'nc-gl'].includes(r)) ? 'on' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${l}</span></a>`).join('');
+    NC_ROUTES.map(([k, l, ic]) => `<a href="#${k}" class="${k === r || (k === 'nc-pl' && ['nhl-center', 'nc-sk', 'nc-gl'].includes(r)) || (k === 'nc-101' && r === 'nc-pam') ? 'on' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${l}</span></a>`).join('');
 }
 const ncModeSel = () => `<div class="seg" data-ncmode="1">${[['season', '📅 Current grade'], ['exp', '🔮 Expected grade']].map(([k, l]) => `<button class="${NC.mode === k ? 'on' : ''}" data-v="${k}">${l}</button>`).join('')}</div>`;
 const ncKindSel = () => `<div class="seg nc-kind" data-nckind="1">${[['sk', '⛸️ Skaters'], ['gl', '🥅 Goalies']].map(([k, l]) => `<button class="${NC.kind === k ? 'on' : ''}" data-v="${k}">${l}</button>`).join('')}</div>`;
@@ -9778,7 +9783,7 @@ V['nc-101'] = () => {
   const S = DATA.s101 || {}, k = S101_CH.some(x => x[0] === NC.s101) ? NC.s101 : 'start';
   const stick = `<span class="nc-stk" aria-hidden="true"><i></i><svg viewBox="0 0 26 14" width="26" height="14"><path d="M0 0 L8 0 Q14 0 18 5 L21 9 Q23 12 19 12 L9 12 Q4 12 2 8 L0 4 Z" fill="#C8102E"/></svg></span>`;
   const tabs = `<div class="card nc-tabcard"><nav class="nc-atabs" role="tablist">${S101_CH.map(([c, l]) => `<button role="tab" aria-selected="${c === k}" class="${c === k ? 'on' : ''}" data-s101="${c}"><span>${l}</span>${c === k ? stick : ''}</button>`).join('')}</nav></div>`;
-  return ncHead('Stat Center · Stats 101', 'Advanced Stats 101', 'A plain-language guide to every advanced stat on the Stat Center: what it measures, how it is counted, and how to read it. Charts use real NHL shot data.') + tabs + `<div class="s1">${s101Chapter(k, S)}</div>`;
+  return learnSw('nc-101') + ncHead('Stat Center · Stats 101', 'Advanced Stats 101', 'A plain-language guide to every advanced stat on the Stat Center: what it measures, how it is counted, and how to read it. Charts use real NHL shot data.') + tabs + `<div class="s1">${s101Chapter(k, S)}</div>`;
 };
 V['nc-101'].after = () => { document.querySelectorAll('.s1 [data-nct]').forEach(r => r.onclick = () => { NC.team = r.dataset.nct; NC.ttab = 'overview'; location.hash = '#nc-teams'; }); document.querySelectorAll('[data-s101]').forEach(b => b.onclick = () => { NC.s101 = b.dataset.s101; renderKeep(); if (b.classList.contains('s1-next')) window.scrollTo({top: 0, behavior: 'smooth'}); }); };
 /* ---------- Dec 12 2026: Players · Milestones (user: "the ones reached and the ones forecasted soon to be, only significant milestones,
@@ -10650,6 +10655,58 @@ function rvAll(t, L, ctl){
 function rvWire(){ const s = document.getElementById('rvopp'); if (s) s.onchange = () => { NC.rvo = s.value; renderKeep(); };
   document.querySelectorAll('[data-rvs]').forEach(b => b.onclick = () => { NC.rvs = b.dataset.rvs; renderKeep(); });
   document.querySelectorAll('[data-rvo]').forEach(r => r.onclick = () => { NC.rvo = r.dataset.rvo; renderKeep(); const c = document.querySelector('.rv-ctl'); if (c) c.scrollIntoView({block: 'start', behavior: 'smooth'}); }); }
+/* ---------- Dec 13 2026: Favorites + share links (user: star and link in the card's bottom strip, between the number and the season;
+   that is the only place to favorite a player; a Favorites page in the Stat Center bottom bar; teams not yet).
+   Favorites live on the device (localStorage nmkp_favs). Share link = the public site + #p-<id> (skater) or #g-<id> (goalie). ---------- */
+const FAV_KEY = 'nmkp_favs', SHARE_BASE = 'https://corsi-nostra.github.io/INDEX/';
+let FAV_C = null;
+function favAll(){ if (FAV_C) return FAV_C; try { FAV_C = JSON.parse(localStorage.getItem(FAV_KEY) || '{}'); } catch (e) { FAV_C = {}; } FAV_C.p = Array.isArray(FAV_C.p) ? FAV_C.p : []; return FAV_C; }
+function favSave(){ try { localStorage.setItem(FAV_KEY, JSON.stringify(favAll())); } catch (e) {} }
+const favHas = (k, id) => favAll().p.some(x => x.k === k && +x.id === +id);
+function favToggle(k, id, g){ const F = favAll(), i = F.p.findIndex(x => x.k === k && +x.id === +id);
+  if (i >= 0) F.p.splice(i, 1); else F.p.push({k, id: +id, g0: g != null ? Math.round(g * 10) / 10 : null, t: Date.now()}); favSave(); return i < 0; }
+const FAV_STAR = on => `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>`;
+const FAV_LINK = `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>`;
+function ccActs(o){ if (!o.nc || !o.ncId || o.past) return ''; const k = o.kind === 'g' ? 'g' : 'p', on = favHas(k, o.ncId);
+  return `<span class="cc-act"><button class="cc-ab${on ? ' on' : ''}" data-ccfav="${k}-${o.ncId}" data-g="${o.grade}" aria-pressed="${on}" aria-label="${on ? 'Remove from favorites' : 'Add to favorites'}">${FAV_STAR(on)}</button><button class="cc-ab" data-ccshare="${k}-${o.ncId}" data-n="${esc(o.name)}" aria-label="Share a link to this card">${FAV_LINK}</button></span>`; }
+document.addEventListener('click', e => { const t = e.target; if (!t.closest) return;
+  const f = t.closest('[data-ccfav]'), s = t.closest('[data-ccshare]'); if (!f && !s) return; e.stopPropagation(); e.preventDefault();
+  if (f) { const [k, id] = f.dataset.ccfav.split('-'), on = favToggle(k, id, +f.dataset.g); f.classList.toggle('on', on); f.setAttribute('aria-pressed', on); f.setAttribute('aria-label', on ? 'Remove from favorites' : 'Add to favorites'); f.innerHTML = FAV_STAR(on); toast(on ? '⭐ Added to Favorites' : 'Removed from Favorites'); return; }
+  const url = SHARE_BASE + '#' + s.dataset.ccshare, title = `${s.dataset.n} · Corsi Nostra`;
+  if (navigator.share) navigator.share({title, text: `${s.dataset.n} on Corsi Nostra`, url}).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast('🔗 Link copied'), () => prompt('Copy this link', url));
+  else prompt('Copy this link', url); }, true);
+// opening a shared link: #p-<id> or #g-<id> -> Players page, then the card
+let NC_OPEN = null;
+function ncOpenPending(tries = 0){ if (!NC_OPEN) return; const D = typeof NCD === 'function' ? NCD() : null;
+  if (!D || !document.querySelector('#app')) { if (tries < 60) setTimeout(() => ncOpenPending(tries + 1), 200); return; }
+  const o = NC_OPEN; NC_OPEN = null;
+  try { if (o.k === 'g' && D.gl.some(x => +x.id === o.id)) { NC.kind = 'gl'; ncGCard(o.id); } else if (D.sk.some(x => +x.id === o.id)) ncCard(o.id); else toast('That player isn’t in this season’s data'); } catch (e) { console.warn('share link', e); } }
+// Favorites page
+function favRows(D, kind){ const g = kind === 'g', L = favAll().p.filter(x => x.k === kind), pool = g ? D.gl : D.sk, B = DATA.breakout, M = DATA.miles;
+  const out = L.map(f => { const o = pool.find(x => +x.id === +f.id); return o ? {f, o} : null; }).filter(Boolean);
+  out.sort((a, b) => ncG(b.o) - ncG(a.o));
+  const tags = o => { const T = [];
+    if (M) { const m = (M[g ? 'gl' : 'sk'].coming || []).filter(r => +r[0] === +o.id).sort((a, b) => a[8] < b[8] ? -1 : 1)[0];
+      if (m) T.push(`<span class="fv-t ml">${mlIcon(m[5])} ${mlName(m[4], m[5], m[6])} · ${(m[6] - m[7]).toLocaleString('en-US')} to go</span>`); }
+    if (B && !g) { const c = B.cols.indexOf('id'); if (B.rise.some(r => +r[c] === +o.id)) T.push('<span class="fv-t up">📈 Breakout radar</span>'); if (B.fade.some(r => +r[c] === +o.id)) T.push('<span class="fv-t dn">📉 Fade watch</span>'); }
+    return T.join(''); };
+  return out.map(({f, o}) => { const gr = ncG(o), d = f.g0 != null && NC.mode !== 'exp' ? gr - f.g0 : null, ln = o.line || {};
+    const stat = g ? `${o.gp} GP${ln.W != null ? ` · ${ln.W} W` : ''}${ln['SV%'] != null ? ` · ${(+ln['SV%']).toFixed(3).replace(/^0/, '')}` : ''}` : `${o.gp} GP · ${ln.G != null ? ln.G : '–'} G · ${ln.A != null ? ln.A : '–'} A · ${ln.P != null ? ln.P : '–'} PTS`;
+    return `<tr class="click" ${g ? 'data-ncpg' : 'data-ncp'}="${o.id}"><td class="l nm fg-nm2"><b>${esc(o.n)}</b><small>${o.t}${g ? ' · G' : ' · ' + o.p} · ${stat}</small>${tags(o) ? `<div class="fv-ts">${tags(o)}</div>` : ''}</td>
+      <td><b class="fv-g" style="background:${gHue(gr)}">${gr.toFixed(1)}</b>${d != null && Math.abs(d) >= .05 ? `<small class="ml-s ${d > 0 ? 'pos' : 'neg'}">${d > 0 ? '+' : ''}${d.toFixed(1)} since starred</small>` : '<small class="ml-s">#' + ncR(o) + '</small>'}</td></tr>`; }).join(''); }
+V['nc-fav'] = () => { const D = NCD(); if (!D) return ncHead('Stat Center', 'Favorites', 'Loading…');
+  const sk = favRows(D, 'p'), gl = favRows(D, 'g'), n = favAll().p.length;
+  const how = `<div class="fv-how">${FAV_STAR(false)}<span>To add a player, open his card and tap the <b>star</b> in its bottom strip, between the card number and the season. Tap it again to remove him.</span></div>`;
+  const tbl = (rows, lab) => `<div class="card">${ncH2(lab)}<div class="tw"><table class="t fv-tb"><thead><tr><th class="l">PLAYER</th><th>${NC.mode === 'exp' ? 'EXPECTED' : 'GRADE'}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  return ncHead('Stat Center · Favorites', 'Favorites', 'Your players in one place: grades, stats, milestones coming up and breakout signals. Saved on this device only, no account needed.')
+    + `<div class="card nc-ctlcard">${ncModeSel()}</div>`
+    + (n ? (sk ? tbl(sk, `⛸️ Skaters · ${favAll().p.filter(x => x.k === 'p').length}`) : '') + (gl ? tbl(gl, `🥅 Goalies · ${favAll().p.filter(x => x.k === 'g').length}`) : '') + `<div class="card">${how}</div>`
+       : `<div class="card fv-empty"><div class="fv-big">${FAV_STAR(false)}</div><b>Start your list</b><p>Star the players you want to follow and they’ll show up here with their grades, stats and what’s coming next.</p>${how}<a class="s1-next" href="#nc-pl" style="display:inline-block;margin:12px 0 0;text-decoration:none">Browse players →</a></div>`);
+};
+V['nc-fav'].after = () => { ncWireMode(); document.querySelectorAll('[data-ncp]').forEach(r => r.onclick = () => ncCard(+r.dataset.ncp)); document.querySelectorAll('[data-ncpg]').forEach(r => r.onclick = () => ncGCard(+r.dataset.ncpg)); };
+// Learn = Stats 101 + P.A.M Method
+const learnSw = r => `<div class="card nc-ctlcard learn-sw"><div class="seg">${[['nc-101', '📘 Stats 101'], ['nc-pam', '🧮 P.A.M Method']].map(([k, l]) => `<a class="${k === r ? 'on' : ''}" href="#${k}">${l}</a>`).join('')}</div></div>`;
 /* ---------- Dec 5 2026: Standings (Teams · ALL, 5th tab). Built from MoneyPuck files only (tools/standings.py -> DATA.standings):
    results from the shot file (homeTeamWon settles shootouts), goals = larger of shot file / game logs. ---------- */
 NC.stv = NC.stv || 'wc';
@@ -11247,7 +11304,7 @@ V['nc-pam'] = () => {
   const t = NC.pam, teams = Object.keys(D.teams).sort(); if (!NC.pamTeam || !D.teams[NC.pamTeam]) NC.pamTeam = teams[0];
   const body = t === 'skaters' ? pamOpen(ncGuideHTML('sk')) : t === 'goalies' ? pamOpen(ncGuideHTML('gl')) : t === 'accuracy' ? pamAccuracy(D)
     : t === 'teams' ? `<div class="ctrls"><label class="lb">Show the numbers for <select id="pamteam">${teams.map(x => `<option ${x === NC.pamTeam ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div>${pamOpen(ncTeamGuideHTML(NC.pamTeam).replace('<details class="rkkey pamg">', '<details class="rkkey pamg">'))}` : pamOverview(D);
-  return ncHead('Stat Center · P.A.M Method', 'The P.A.M Method', 'How every real-hockey grade on the Stat Center is calculated, step by step, and how well each method has tested: what is used now, what it replaced, and what was tried and rejected.') +
+  return learnSw('nc-pam') + ncHead('Stat Center · P.A.M Method', 'The P.A.M Method', 'How every real-hockey grade on the Stat Center is calculated, step by step, and how well each method has tested: what is used now, what it replaced, and what was tried and rejected.') +
     `<div class="card pam"><div class="pam-tabs" role="tablist">${NC_PAM_TABS.map(([k, l]) => `<button role="tab" aria-selected="${k === t}" class="${k === t ? 'on' : ''}" data-pam="${k}">${l}</button>`).join('')}</div>
      <div class="pam-body">${body}</div></div>`;
 };
@@ -11325,7 +11382,7 @@ function ncCard(id, Dx){   // Dx: a past season's data (Teams page, tools/nc_sea
   const crA = careerSkBody(o.id, false), crB = compSkBody(o.id, o.p === 'D', false);
   const car = (crA ? cs.box('📈', 'Career trend', `${(crSk(o.id) || {r: []}).r.length} seasons`, crA) : '') + (crB ? cs.box('👥', 'Past players with a similar profile', 'what happened next', crB) : '');
   ncCardShell(o.n, o.t, ex ? o.eg : o.g, sub, d ? rkTags(d) : '', info, bd + (CSP_ON ? line2 : line) + imp + ctx + (PS ? '' : rkSkaterBox(o.id, o.p)) + stb + luck + (PS ? '' : exb) + car + puckb,
-    {kind: 's', rank: ncR(o), pool: D.sk.map(x => ({grade: ncG(x)})), posName: p ? (p.elig.length === 1 ? CC_POS[p.elig[0]] : p.elig.join('/')) : (o.p === 'D' ? 'DEFENSEMAN' : 'FORWARD'), exp: ex});
+    {kind: 's', ncId: o.id, past: !!PS, rank: ncR(o), pool: D.sk.map(x => ({grade: ncG(x)})), posName: p ? (p.elig.length === 1 ? CC_POS[p.elig[0]] : p.elig.join('/')) : (o.p === 'D' ? 'DEFENSEMAN' : 'FORWARD'), exp: ex});
 }
 function ncGCard(id, Dx){
   const D = Dx || NCD(), o = D.gl.find(x => x.id === id); if (!o || (D.past && !o.card)) return; const PS = D.past ? ncSeasonLbl(D.season) : '', ex = D.past ? false : ncEx(), Z = ex ? o.ez : o.z, L = o.line, st = D.gst[ex ? 'e' : 's'], gs = D.ggs[ex ? 'e' : 's'];
@@ -11351,7 +11408,7 @@ function ncGCard(id, Dx){
   const crA = careerGlBody(o.id, false), crB = compGlBody(o.id, false);
   const car = (crA ? cs.box('📈', 'Career trend', `${(crGl(o.id) || {r: []}).r.length} seasons`, crA) : '') + (crB ? cs.box('👥', 'Past goalies with a similar profile', 'what happened next', crB) : '');
   ncCardShell(o.n, o.t, ncG(o), `${esc(o.t)} · ${PS ? PS + ' · ' : ''}GOALIE`, '', info, bd + trad + line + (PS ? '' : rkGoalieBox(o.id)) + luck + (PS ? '' : exb) + car,
-    {kind: 'g', rank: ncR(o), pool: D.gl.map(x => ({grade: ncG(x)})), posName: 'GOALIE', exp: ex});
+    {kind: 'g', ncId: o.id, past: !!PS, rank: ncR(o), pool: D.gl.map(x => ({grade: ncG(x)})), posName: 'GOALIE', exp: ex});
 }
 
 /* ---------- Rink views (Nov 30 2026): shot map, heat map vs league, shot profile, percentile bars, week-by-week timeline ----------
@@ -11512,7 +11569,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 
 /* ================= router & delegation ================= */
 function go(r){ if (location.hash.slice(1)===r) { render(); return; } try { history.pushState(null, '', '#' + r); window.dispatchEvent(new HashChangeEvent('hashchange')); } catch (e) { location.hash = r; } }
-function current(){ let h = location.hash.slice(1); if (HN_PUB && !pubRoute(h)) { location.replace('league.html#' + h); return 'welcome'; } if (h === 'rivalry') { state.mxModel = 'riv'; history.replaceState(null, '', '#matchups'); h = 'matchups'; } if (!MYTEAM && !((h.startsWith('fg-') || h.startsWith('nc-') || h === 'nhl-center') && V[h])) return 'welcome'; return !h ? 'welcome' : V[h] && !isHidden(h) && pageOK(h) ? h : 'standings'; }
+function current(){ let h = location.hash.slice(1); { const m = /^([pg])-(\d+)$/.exec(h); if (m) { NC_OPEN = {k: m[1], id: +m[2]}; history.replaceState(null, '', '#nc-pl'); h = 'nc-pl'; setTimeout(ncOpenPending, 300); } } if (HN_PUB && !pubRoute(h)) { location.replace('league.html#' + h); return 'welcome'; } if (h === 'rivalry') { state.mxModel = 'riv'; history.replaceState(null, '', '#matchups'); h = 'matchups'; } if (!MYTEAM && !((h.startsWith('fg-') || h.startsWith('nc-') || h === 'nhl-center') && V[h])) return 'welcome'; return !h ? 'welcome' : V[h] && !isHidden(h) && pageOK(h) ? h : 'standings'; }
 function goBoard(){   // Send to board: jump straight to the board (trade board, or the player boxes), right under the header
   RK_T++; const se = document.scrollingElement || document.documentElement;
   const go = () => { const el = document.querySelector('#app .tr-board') || document.querySelector('#app .grid.g2'); if (!el) return;
