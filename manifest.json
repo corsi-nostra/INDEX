@@ -1,0 +1,29 @@
+{
+ "name": "Corsi Nostra · Advanced Hockey Stats",
+ "short_name": "Corsi Nostra",
+ "description": "Corsi Nostra: advanced hockey stats, P.A.M player grades, fantasy hockey tools and the No More Kids Play league hub.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#07111F",
+ "theme_color": "#0B1A2E",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
