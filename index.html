@@ -507,7 +507,7 @@ body.ncmode .wkpick2,body.ncmode #gzbtn,body.ncmode .subnav{display:none!importa
 .f2-gp{display:block;width:44px;height:6px;border-radius:3px;background:#EEF2F7;margin:0 auto 2px;overflow:hidden}.f2-gp i{display:block;height:100%}.f2-gpc small{font-size:11px;color:#5A6472}
 .f2-hgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 18px;margin:8px 0}.f2-hg>b{display:block;font:600 11.5px Oswald,Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin:6px 0 2px}
 .f2-b2b{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.f2-b2b div{border:1px solid #DCE3EC;border-radius:10px;padding:7px 10px;background:#F7F9FC}.f2-b2b b{display:block;font:600 12px Oswald,Inter,sans-serif;letter-spacing:.04em;color:var(--navy)}.f2-b2b span{font-size:12.5px}
-.id-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:center}.id-map{width:100%;max-width:460px;display:block}@media(max-width:700px){.id-wrap{grid-template-columns:1fr}}
+.id-sw{margin:0 0 8px}.id-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:center}.id-map{width:100%;max-width:460px;display:block}@media(max-width:700px){.id-wrap{grid-template-columns:1fr}}
 .id-part{font-size:13px}.id-part>b{display:block;font:600 12px Oswald,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:6px}.id-part>div{padding:7px 0;border-top:1px solid #EEF2F7;display:flex;gap:8px;align-items:baseline}.id-pn{font-weight:800;color:var(--navy);white-space:nowrap}
 .cs-path{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:2px 0 8px}.cs-path span{display:inline-flex;flex-direction:column;align-items:center;border:1px solid #DCE3EC;border-radius:8px;padding:3px 8px;background:#F7F9FC;line-height:1.15}.cs-path b{font:700 12.5px Oswald,Inter,sans-serif;color:var(--navy)}.cs-path small{font-size:10.5px;color:#5A6472}.cs-path i{font-style:normal;color:#C9A227;font-weight:800}
 .cs-lb{font-size:12px;font-weight:700;color:#4B5563;margin:10px 0 2px}.cs-ch{width:100%;max-width:520px;display:block}.cs-note{font-size:11.5px!important;margin:2px 0 0!important}
@@ -2147,13 +2147,29 @@ V.grades = () => {
    grades (KWk.seasonGrades, 0–100, the same grades as the Season grade profile): offense across, physical play up, goaltending as the
    colour of its dot. Natural trade partners = teams strong where this team is weak AND weak where it is strong. ---------- */
 const ID_AX = {off: ['G', 'A', 'PPP', 'SOG'], phy: ['HIT', 'BLK', 'PIM'], gl: ['W', 'GAA', 'SV', 'SV%', 'SVP', 'SHO', 'SO']};
+// Dec 21 2026: Now | Expected. Expected = the same 0–100 grades (normal curve of each category across the 8 teams) computed from the P.A.M
+// rest-of-season forecast built on current rosters (weekly.pamProj); dots move there and a thin line shows where they come from.
+const ID = {m: 'now'};
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-idm]'); if (!b) return; ID.m = b.dataset.idm; renderKeep(); });
+const idPhi = z => { const t = 1 / (1 + .2316419 * Math.abs(z)), d = .3989423 * Math.exp(-z * z / 2), p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+function idExpected(SG){
+  const PP = W && W.pamProj; if (!PP) return null; const T = Object.keys(SG), LO = new Set((DATA.keyweeks && DATA.keyweeks.lower) || ['GAA']);
+  const key = k => Object.keys(PP).find(z => nrm(z) === nrm(k)); if (T.some(k => !key(k))) return null;
+  const C = Object.keys(SG[T[0]]).filter(c => c[0] !== '_' && PP[key(T[0])][c] != null), G = {};
+  T.forEach(k => G[k] = {});
+  C.forEach(c => { const v = T.map(k => +PP[key(k)][c] * (LO.has(c) ? -1 : 1)), m = v.reduce((a, b) => a + b, 0) / v.length, sd = Math.sqrt(v.reduce((a, x) => a + (x - m) ** 2, 0) / v.length);
+    T.forEach((k, i) => G[k][c] = sd ? 100 * idPhi((v[i] - m) / sd) : 50); });
+  T.forEach(k => G[k]._overall = C.reduce((a, c) => a + G[k][c], 0) / C.length); return G;
+}
 function idMap(SG, t, lab, home){
+  const SG0 = SG, EXP = ID.m === 'exp' ? idExpected(SG) : null; if (EXP) SG = EXP;
   const T = Object.keys(SG).filter(k => SG[k] && SG[k]._overall != null); if (T.length < 3) return '';
   const C = Object.keys(SG[T[0]]).filter(c => c[0] !== '_'), av = (g, L) => { const v = L.filter(c => g[c] != null).map(c => g[c]); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
   const ax = k => ID_AX[k].filter(c => C.includes(c)), P = T.map(k => ({k, x: av(SG[k], ax('off')), y: av(SG[k], ax('phy')), g: av(SG[k], ax('gl'))})).filter(p => p.x != null && p.y != null);
   const me = P.find(p => nrm(p.k) === nrm(t)), sn = k => { const j = idx[Object.keys(idx).find(z => nrm(z) === nrm(k))]; return j != null && W.shortName ? W.shortName[j] : k; };
   const mx = P.reduce((a, p) => a + p.x, 0) / P.length, my = P.reduce((a, p) => a + p.y, 0) / P.length;
-  const lo = Math.max(0, Math.min(...P.map(p => Math.min(p.x, p.y))) - 8), hi = Math.min(100, Math.max(...P.map(p => Math.max(p.x, p.y))) + 8);
+  const P0 = EXP ? new Map(P.map(p => [p, {x: av(SG0[p.k], ax('off')), y: av(SG0[p.k], ax('phy'))}])) : null, PA = P.concat(P0 ? [...P0.values()].filter(q => q.x != null) : []);
+  const lo = Math.max(0, Math.min(...PA.map(p => Math.min(p.x, p.y))) - 8), hi = Math.min(100, Math.max(...PA.map(p => Math.max(p.x, p.y))) + 8);
   const S = 100, X = v => 8 + (v - lo) / (hi - lo) * (S - 14), Y = v => S - 10 - (v - lo) / (hi - lo) * (S - 16);
   const quad = [[S - 2, 5, 'end', 'Skill and grit'], [10, 5, 'start', 'Grinders'], [S - 2, S - 12, 'end', 'Skill first'], [10, S - 12, 'start', 'Building']];
   // labels: try right/left of the dot and a few heights until it doesn't overlap a placed label or another dot
@@ -2164,6 +2180,7 @@ function idMap(SG, t, lab, home){
     for (const dy of [1.2, -2.6, 4.8, -6.2, 8.4]) { for (const side of (cx > S * .72 ? ['end', 'start'] : ['start', 'end'])) { const x0 = side === 'end' ? cx - 3.6 - w : cx + 3.6; if (x0 < 8 || x0 + w > S - 4) continue; if (!hit(x0, cy + dy)) { best = [side, dy, x0]; break; } } if (best) break; }
     if (!best) best = [cx > S * .72 ? 'end' : 'start', 1.2, cx > S * .72 ? cx - 3.6 - w : cx + 3.6];
     placed.push([best[2], cy + best[1] - 3, best[2] + w, cy + best[1] + .6]); LP.set(p, best); });
+  const ghosts = P0 ? P.map(p => { const q = P0.get(p); if (!q || q.x == null) return ''; return `<line x1="${X(q.x).toFixed(1)}" y1="${Y(q.y).toFixed(1)}" x2="${X(p.x).toFixed(1)}" y2="${Y(p.y).toFixed(1)}" stroke="#8C96A3" stroke-width=".35" stroke-dasharray="1 .8"/><circle cx="${X(q.x).toFixed(1)}" cy="${Y(q.y).toFixed(1)}" r="1.1" fill="none" stroke="#8C96A3" stroke-width=".4"/>`; }).join('') : '';
   const dots = P.map(p => { const m = p === me, [lx, ldy] = LP.get(p), dx = lx === 'end' ? -3.6 : 3.6;
     const canon = Object.keys(idx).find(z => nrm(z) === nrm(p.k));
     return `<g${home || !canon ? '' : ` data-tm="${esc(canon)}" style="cursor:pointer"`}><title>${esc(p.k)}: offense ${Math.round(p.x)}, physical ${Math.round(p.y)}${p.g != null ? `, goaltending ${Math.round(p.g)}` : ''}</title>
@@ -2173,7 +2190,7 @@ function idMap(SG, t, lab, home){
     <rect x="8" y="6" width="${S - 14}" height="${S - 16}" fill="#F7F9FC" stroke="#DCE3EC" stroke-width=".3"/>
     <line x1="${X(mx)}" y1="6" x2="${X(mx)}" y2="${S - 10}" stroke="#B8C4D2" stroke-width=".35" stroke-dasharray="1.4 1"/><line x1="8" y1="${Y(my)}" x2="${S - 6}" y2="${Y(my)}" stroke="#B8C4D2" stroke-width=".35" stroke-dasharray="1.4 1"/>
     ${quad.map(([x, y, a, l]) => `<text x="${x - 4}" y="${y + 4}" font-size="2.7" text-anchor="${a}" fill="#8C96A3" font-weight="700" letter-spacing=".15">${l.toUpperCase()}</text>`).join('')}
-    ${dots}<text x="${S / 2 + 1}" y="${S - 3}" font-size="3" text-anchor="middle" fill="#3A4656">Offense →</text><text x="3" y="${S / 2}" font-size="3" text-anchor="middle" fill="#3A4656" transform="rotate(-90 3 ${S / 2})">Physical play →</text></svg>`;
+    ${ghosts}${dots}<text x="${S / 2 + 1}" y="${S - 3}" font-size="3" text-anchor="middle" fill="#3A4656">Offense →</text><text x="3" y="${S / 2}" font-size="3" text-anchor="middle" fill="#3A4656" transform="rotate(-90 3 ${S / 2})">Physical play →</text></svg>`;
   // natural trade partners for this team
   let part = '';
   if (me) { const mg = SG[me.k], L = P.filter(p => p !== me).map(p => { const og = SG[p.k], give = [], get = [];
@@ -2184,12 +2201,14 @@ function idMap(SG, t, lab, home){
     part = L.length ? `<div class="id-part"><b>Natural trade partners for ${esc(sn(me.k))}</b>${L.map(o => `<div><span class="id-pn">${esc(sn(o.p.k))}</span><span>has the ${nm(o.get)} you lack, and needs your ${nm(o.give)}.</span></div>`).join('')}</div>`
       : `<div class="id-part muted">No clear trade partner right now: no team is strong where ${esc(sn(me.k))} is weak and weak where it is strong.</div>`; }
   const who = me ? (() => { const q = (me.x >= mx ? 'Skill' : 'Grind') + (me.y >= my ? '+' : '-'); const d = {'Skill+': 'skill and grit: above the league in both offense and physical play', 'Skill-': 'skill first: above the league in offense, below in physical play', 'Grind+': 'a grinding team: above the league in physical play, below in offense', 'Grind-': 'still building: below the league in both offense and physical play'}[q];
-    return `<p class="muted" style="margin:0 0 4px;font-size:12.5px"><b style="color:var(--navy)">${esc(sn(me.k))}</b> plays ${d}${me.g != null ? `, with goaltending graded ${Math.round(me.g)}` : ''}.</p>`; })() : '';
+    return `<p class="muted" style="margin:0 0 4px;font-size:12.5px"><b style="color:var(--navy)">${esc(sn(me.k))}</b> ${EXP ? 'should play, on its current roster,' : 'plays'} ${d}${me.g != null ? `, with goaltending graded ${Math.round(me.g)}` : ''}.</p>`; })() : '';
   const key = kyR('', [kyP('Axes', `Offense = average season grade in ${ax('off').map(lab).join(', ')}. Physical play = ${ax('phy').map(lab).join(', ')}. Dashed lines = the league average.`),
     kyP('Colour', `Goaltending: average season grade in ${ax('gl').map(lab).join(', ')} (green = strong, red = weak).`),
     kyP('Grades', 'The season category grades (0–100) of each team\'s weekly results so far, the same as the Season grade profile.'),
+    kyP('Expected', 'Where each team should be on its current roster: the same grades, computed from the P.A.M forecast of every category for the rest of the season (current players, their remaining NHL games). A dotted line joins each team\'s position now (small circle) to its expected one. Trade partners follow the view you pick.'),
     kyP('Trade partners', 'Teams graded 15+ points better than this team in categories where it is below 50, and 15+ points worse in categories where they are below 50: each side has what the other needs.')]);
-  return `<div class="card id-card">${ncH2('🧭 Team identity map', key)}${who}<div class="id-wrap">${svg}${part}</div>${home ? '' : '<p class="muted" style="font-size:12px;margin:4px 0 0">Tap a team to open its scouting report.</p>'}</div>`;
+  const sw = W && W.pamProj ? `<div class="fg-tsel id-sw">${[['now', 'Now'], ['exp', 'Expected']].map(([v, l]) => `<button class="${(EXP ? 'exp' : 'now') === v ? 'on' : ''}" data-idm="${v}">${l}</button>`).join('')}</div>` : '';
+  return `<div class="card id-card">${ncH2('🧭 Team identity map', key)}${sw}${who}<div class="id-wrap">${svg}${part}</div>${home ? '' : '<p class="muted" style="font-size:12px;margin:4px 0 0">Tap a team to open its scouting report.</p>'}</div>`;
 }
 V.teams = () => {
   const t = state.team, i = idx[t], KWk = DATA.keyweeks && DATA.keyweeks.weeks[W.week];
