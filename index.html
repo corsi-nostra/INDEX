@@ -4886,7 +4886,7 @@ function keyPfcLock(w){ // Dec 7 2026 (standing rule): the P.A.M ROS forecast ma
   // Source: the forecast published with that week's league numbers (what the league pages show), else the one saved on the key page.
   const sv = KEY.pfc && KEY.pfc[w], B = DATA.weeks && DATA.weeks[w] && DATA.weeks[w].weekly;
   if (B && B.week === w && B.pamProj) { const proj = {}; keySchedTeams().forEach(t => { const k = Object.keys(B.pamProj).find(x => nrm(x) === nrm(t)); if (k) proj[t] = B.pamProj[k]; });
-    if (Object.keys(proj).length) { const same = !!(sv && sv.proj) && Object.keys(proj).every(t => sv.proj[t] && Object.keys(proj[t]).every(c => +sv.proj[t][c] === +proj[t][c]));
+    if (Object.keys(proj).length) { const SP = sv && (sv.shown || sv.proj), same = !!SP && Object.keys(proj).every(t => SP[t] && Object.keys(proj[t]).every(c => +SP[t][c] === +proj[t][c]));   // Dec 21 2026: compare with what the pages showed (sv.shown) when saved
       return {proj, from: sv ? sv.from : null, to: sv ? sv.to : null, cal: (sv && sv.cal) || DATA.pfcCal || {}, at: sv ? sv.updatedAt : null, locked: true, same}; } }   // Dec 21 2026: the published table uses the week's method per category, so it can differ from the raw P.A.M saved on the key page
   if (sv && sv.proj && Object.keys(sv.proj).length) return {proj: sv.proj, from: sv.from, to: sv.to, cal: sv.cal || {}, at: sv.updatedAt, locked: true};
   return null;
