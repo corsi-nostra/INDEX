@@ -1304,6 +1304,12 @@ body{background:#F3F5F8}
 .top{background:var(--ink);box-shadow:0 2px 10px rgba(7,17,31,.18)}
 /* Jan 1 2027: the "Updated" line under the header (DATA.stamp) */
 .mv-t th.l,.mv-t td.l{width:46%}
+/* Jan 2 2027 · phone audit + one look for card sections */
+.md .pbox{border-radius:12px;padding:12px 14px 10px;border-color:#E6E9ED}.md .pbox:not(.cs):not(.ice){background:#fff}.md .pbh{margin:0 0 10px}
+.cs-l,.cs-s{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+@media (max-width:640px){.lb-row{grid-template-columns:26px minmax(0,1fr) 64px 44px}.lb-row .nm{white-space:normal;overflow:visible;line-height:1.25}}
+@media (max-width:420px){.brand b{font-size:13.5px;letter-spacing:.03em}.brand small{font-size:9px}.brand{gap:8px}}
+.chg-more>summary{cursor:pointer;font-size:12.5px;color:var(--navy);font-weight:600;margin:8px 0 4px;list-style:none}.chg-more>summary::-webkit-details-marker{display:none}.chg-more[open]>summary .chg-o{display:none}.chg-more:not([open])>summary .chg-c{display:none}
 .wowy-t{width:100%;min-width:0;font-size:12.5px;table-layout:fixed}.wowy-t th,.wowy-t td{white-space:normal;padding:5px 4px}.wowy-t th.l,.wowy-t td.l{width:34%}.wowy-t small{font-size:10.5px}
 .upd{background:#fff;border-bottom:1px solid var(--line,#dfe6ee)}.upd:empty{display:none}
 .upd-b{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;max-width:1180px;margin:0 auto;padding:7px 16px;font-size:12.5px;color:#4a5a6e;cursor:pointer}
@@ -10878,8 +10884,9 @@ function chgBody(pid){ const D = DATA.changes, r = D && D.sk[String(pid)]; if (!
     ${C.filter(c => c[3]).map(c => { const b = chgBt(c[0]); return `· ${c[1]}: Clear ${b.c.same_dir}% same direction (${b.c.sticks}% of the change held), Likely ${b.l.same_dir}%, unflagged ${b.n.same_dir}%`; }).join('<br>')}<br>
     Not flagged, because changes there mostly fade: ${C.filter(c => !c[3]).map(c => { const b = chgBt(c[0]); return `${c[1].toLowerCase()} (${b.l.sticks}% held)`; }).join(', ')}. Their numbers are still shown.`;
   return `<div class="cs-row" style="margin:0 0 6px">${fl.length ? fl.map(chip).join('') : '<span class="muted" style="font-size:12.5px">No clear change over his last 10 games.</span>'}${mathBtn(id)}${ciTip(id, tip)}</div>
-    <div style="margin-top:4px"><table class="t wowy-t"><thead><tr><th class="l">A game</th><th>Last 10</th><th>Before</th><th>Change</th></tr></thead><tbody>
-    ${rows.map(x => `<tr${x.on ? '' : ' style="opacity:.72"'}><td class="l">${x.lab}${x.on ? '' : ' <small class="muted">· fades</small>'}</td><td>${chgFmt(x.k, x.m10)}</td><td>${chgFmt(x.k, x.base)}</td><td><span class="${x.lv ? (x.m10 > x.base ? 'pos' : 'neg') : 'muted'}">${chgFmt(x.k, x.m10 - x.base, 1)}</span>${x.lv ? `<br><small><b>${CHG_LV[x.lv][0]}</b> · ${x.g}/10</small>` : ''}</td></tr>`).join('')}</tbody></table></div>`; }
+    ${(() => { const head = '<table class="t wowy-t"><thead><tr><th class="l">A game</th><th>Last 10</th><th>Before</th><th>Change</th></tr></thead><tbody>', main = rows.filter(x => x.lv || ['toi', 'ppt', 'pkt'].includes(x.k)), rest = rows.filter(x => !main.includes(x));
+    const tr = x => `<tr${x.on ? '' : ' style="opacity:.72"'}><td class="l">${x.lab}${x.on ? '' : ' <small class="muted">· fades</small>'}</td><td>${chgFmt(x.k, x.m10)}</td><td>${chgFmt(x.k, x.base)}</td><td><span class="${x.lv ? (x.m10 > x.base ? 'pos' : 'neg') : 'muted'}">${chgFmt(x.k, x.m10 - x.base, 1)}</span>${x.lv ? `<br><small><b>${CHG_LV[x.lv][0]}</b> · ${x.g}/10</small>` : ''}</td></tr>`;
+    return `<div style="margin-top:4px">${head}${main.map(tr).join('')}</tbody></table>${rest.length ? `<details class="chg-more"><summary><span class="chg-o">▸ Show all ${rows.length} categories</span><span class="chg-c">▾ Show fewer</span></summary>${head}${rest.map(tr).join('')}</tbody></table></details>` : ''}</div>`; })()}`; }
 function chgBox(pid){ const b = chgBody(pid); return b ? cs.box('📈', "What's changing", 'last 10 games vs before', b, csNote('chg')) : ''; }
 function chgFan(p){ try { const id = crPidSk(p), b = id ? chgBody(id) : ''; return b ? pboxI("What's changing", 'chg', b) : ''; } catch (e) { return ''; } }
 function chgLeague(){ const m = new Map(); try { (players || []).forEach(p => m.set(jsNorm(p.name) + '|' + (p.pos0 === 'D' ? 'D' : 'F'), p)); } catch (e) {} return m; }
